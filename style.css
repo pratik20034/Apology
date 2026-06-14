@@ -1,0 +1,565 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #1e1b4b
+    );
+
+}
+
+
+/* STARS */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:40px 40px;
+
+    opacity:.12;
+
+    animation:twinkle 4s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+
+        opacity:.08;
+
+    }
+
+    to{
+
+        opacity:.18;
+
+    }
+
+}
+
+
+
+/* CARD */
+
+.container,
+#finalScreen{
+
+    width:90%;
+
+    max-width:850px;
+
+    min-height:650px;
+
+    max-height:92vh;
+
+    overflow-y:auto;
+
+    padding:35px;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+
+    0 10px 40px rgba(0,0,0,.5);
+
+    z-index:100;
+
+    animation:fadeIn 1s ease;
+
+}
+
+.container::-webkit-scrollbar,
+#finalScreen::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+#finalScreen{
+
+    display:none;
+
+}
+
+
+
+/* HEADINGS */
+
+h1{
+
+    font-size:2.5rem;
+
+    color:#ffd6e0;
+
+    margin-bottom:15px;
+
+    text-shadow:
+
+    0 0 20px rgba(255,77,109,.5);
+
+}
+
+h2{
+
+    font-size:1.3rem;
+
+    margin-top:12px;
+
+    font-weight:500;
+
+}
+
+
+
+/* APOLOGY */
+
+#typewriter{
+
+    margin-top:20px;
+
+    font-size:1.1rem;
+
+    color:#e2e8f0;
+
+    line-height:1.8;
+
+    min-height:180px;
+
+}
+
+/* BUTTON AREA */
+
+.buttons{
+
+    position:relative;
+
+    width:100%;
+
+    height:150px;
+
+    margin-top:40px;
+
+}
+
+
+/* COMMON BUTTON STYLE */
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:50px;
+
+    padding:18px 40px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+/* YES */
+
+#yesBtn{
+
+    position:absolute;
+
+    left:35%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:#ff4d6d;
+
+    color:white;
+
+    box-shadow:
+    0 0 15px #ff4d6d,
+    0 0 40px rgba(255,77,109,.7);
+
+    animation:glow 2s infinite alternate;
+
+}
+
+@keyframes glow{
+
+    from{
+
+        box-shadow:
+
+        0 0 15px #ff4d6d;
+
+    }
+
+    to{
+
+        box-shadow:
+
+        0 0 40px #ff4d6d,
+
+        0 0 70px #ff4d6d;
+
+    }
+
+}
+
+
+
+/* NO */
+
+#noBtn{
+
+    position:absolute;
+
+    left:70%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:#334155;
+
+    color:white;
+
+    box-shadow:
+    0 0 15px rgba(255,255,255,.15);
+
+}
+
+
+/* FUNNY MESSAGE */
+
+#funnyMessage{
+
+    margin-top:25px;
+
+    color:#ffd166;
+
+    font-size:1.05rem;
+
+    line-height:1.5;
+
+    min-height:80px;
+
+}
+
+
+
+/* FINAL TEXT */
+
+#finalScreen p{
+
+    font-size:1.05rem;
+
+    line-height:1.5;
+
+    color:#f8fafc;
+
+}
+
+
+
+/* HUG BUTTON */
+
+#hugBtn{
+
+    margin-top:25px;
+
+    background:#ff4d6d;
+
+    color:white;
+
+    box-shadow:
+
+    0 0 20px #ff4d6d;
+
+}
+
+#hugBtn:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+/* SUCCESS MESSAGE */
+
+#successMessage{
+
+    margin-top:20px;
+
+    line-height:1.4;
+
+    color:#ffe082;
+
+}
+
+
+
+/* HEARTS */
+
+.heart{
+
+    position:absolute;
+
+    pointer-events:none;
+
+    animation:floatHeart linear forwards;
+
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:
+
+        translateY(100vh)
+
+        scale(.5);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+        translateY(-120vh)
+
+        scale(1.5);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* FADE */
+
+.fadeText{
+
+    animation:fadeText 1.5s ease;
+
+}
+
+@keyframes fadeText{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:2rem;
+
+    }
+
+    h2{
+
+        font-size:1.1rem;
+
+    }
+
+    #typewriter{
+
+        font-size:1rem;
+
+        min-height:220px;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+        gap:20px;
+
+    }
+
+    button{
+
+        width:100%;
+
+    }
+
+}
+
+/* START SCREEN */
+
+#startScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #1e1b4b
+    );
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:30px;
+
+    z-index:1000;
+
+}
+
+#startScreen p{
+
+    text-align:center;
+
+    color:#e2e8f0;
+
+    font-size:1.1rem;
+
+}
+
+#startBtn{
+
+    background:#ff4d6d;
+
+    color:white;
+
+    padding:20px 50px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:
+
+    0 0 20px #ff4d6d,
+
+    0 0 50px rgba(255,77,109,.7);
+
+    animation:startGlow 2s infinite alternate;
+
+}
+
+@keyframes startGlow{
+
+    from{
+
+        box-shadow:
+        0 0 15px #ff4d6d;
+
+    }
+
+    to{
+
+        box-shadow:
+        0 0 40px #ff4d6d,
+        0 0 80px #ff4d6d;
+
+    }
+
+}
